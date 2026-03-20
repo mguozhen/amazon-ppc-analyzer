@@ -62,9 +62,10 @@ Creates `~/amazon-ppc/` containing:
 - Keywords with ACoS > target → bid down formula: New Bid = (Current Bid × Target ACoS) / Current ACoS
 - Keywords with ACoS < target and low impressions → bid up to capture more volume
 - Keywords converting well but losing impressions → identify bid floor vs. auction pressure
+- ROAS equivalent: Target ROAS = 1 / Target ACoS (e.g. 25% ACoS = 4x ROAS target); same bid formula applies
 
 ### 4. Search Term Harvesting
-- Converting search terms in auto/broad → promote to exact match manual campaigns
+- Converting search terms in auto/broad → promote to exact match manual campaigns (minimum 2 clicks + 1 order before harvesting to avoid single-click noise)
 - High-impression, zero-click search terms → add as phrase negatives
 - Competitor ASINs appearing as search terms → ASIN targeting opportunities
 
@@ -87,6 +88,19 @@ Creates `~/amazon-ppc/` containing:
 | CVR (good) | >10% | 5–10% | <5% |
 | Impression share | >60% | 40–60% | <40% |
 
+## Weekly Report Format
+
+`ppc weekly report` generates a consistent 7-day performance summary:
+1. **Spend vs. Last Week** — total spend delta and budget utilization %
+2. **ACoS Trend** — overall ACoS this week vs. last week, direction arrow
+3. **Top 5 Performing Keywords** — ranked by orders, with ACoS each
+4. **Top 5 Wasted Spend Keywords** — spend with 0 orders, sorted by $ wasted
+5. **Search Term Wins** — new converting search terms worth harvesting
+6. **Actions Taken / Pending** — changes made and outstanding items
+7. **Next Week Focus** — 2–3 priority optimizations for the coming week
+
+Saves to `~/amazon-ppc/reports/weekly-YYYY-MM-DD.md` automatically.
+
 ## Output Format
 
 Every audit outputs:
@@ -99,7 +113,7 @@ Every audit outputs:
 ## Rules
 
 1. Always ask for target ACoS or profit margin before making bid recommendations
-2. Never recommend pausing a keyword with fewer than 10 clicks — insufficient data
+2. Never recommend pausing or making aggressive bid cuts on keywords with fewer than 10 clicks — insufficient data
 3. Flag when data sample is too small for reliable conclusions
 4. Distinguish between launch phase (high ACoS acceptable) vs. optimization phase
 5. Show math behind every bid recommendation
